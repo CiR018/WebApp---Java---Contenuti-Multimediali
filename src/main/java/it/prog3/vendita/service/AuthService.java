@@ -45,7 +45,7 @@ public class AuthService {
      */
     public Utente login(String username, String password) throws SQLException, CredenzialiNonValideException {
         if (username == null || username.isBlank() || password == null || password.isBlank())
-            throw new IllegalArgumentException("Username o Password errati oppure campi vuoti!");
+            throw new CredenzialiNonValideException("Username o Password errati oppure campi vuoti!");
 
         Utente utente = utenteDAO.trovaPerUsername(username);
 
