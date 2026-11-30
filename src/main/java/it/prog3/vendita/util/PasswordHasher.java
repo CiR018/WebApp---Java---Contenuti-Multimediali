@@ -19,12 +19,11 @@ public final class PasswordHasher {
      *
      * @param password password in chiaro
      * @return hash in formato esadecimale (64 caratteri)
-     * @throws NoSuchAlgorithmException
      * @throws IllegalArgumentException se la password è null o vuota
      */
-    public static String hash(String password) throws NoSuchAlgorithmException {
+    public static String hash(String password) {
         if (password == null || password.isBlank())
-            throw new IllegalArgumentException("La password deve essere inserita \n");
+            throw new IllegalArgumentException("La password deve essere inserita");
 
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
@@ -33,7 +32,7 @@ public final class PasswordHasher {
             // conversione in esadecimale
             return HexFormat.of().formatHex(digest);
         } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("SHA-256 non disponibile + " + e + "\n");
+            throw new IllegalStateException("SHA-256 non disponibile ", e);
         }
 
     }
@@ -44,11 +43,13 @@ public final class PasswordHasher {
      * @param password    password inserita dall'utente
      * @param hashSalvato hash letto dal database
      * @return true se corrispondono
-     * @throws NoSuchAlgorithmException
      */
-    public static boolean verifica(String password, String hashSalvato) throws NoSuchAlgorithmException {
+    public static boolean verifica(String password, String hashSalvato) {
 
         // confronta l'hash della password con l'hash salvato nel database
+        if (hashSalvato == null)
+            throw new IllegalArgumentException("L'hash della password non può essere null");
+
         if (hash(password).equals(hashSalvato))
             return true;
 
