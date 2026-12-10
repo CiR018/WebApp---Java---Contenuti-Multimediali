@@ -23,12 +23,15 @@ public class ConnessioneDB {
 
     /**
      * Crea la configurazione di connessione.
+     * Il percorso del file vendita.db viene letto dalla proprietà di sistema
+     * "vendita.db.path". Se la proprietà non è impostata, usa il file
+     * DB/vendita.db dentro la cartella da cui parte l'applicazione.
      */
-        ConnessioneDB() {
-        Path percorsoDatabase = Path.of(System.getProperty("user.dir"),"DB","vendita.db");
-        
-        URL = "jdbc:sqlite:" + percorsoDatabase.toAbsolutePath();
-        }
+    ConnessioneDB() {
+        String percorso = System.getProperty("vendita.db.path",
+                            Path.of(System.getProperty("user.dir"), "DB", "vendita.db").toString());
+        url = "jdbc:sqlite:" + percorso;
+    }
 
     /**
      * Restituisce l'istanza condivisa di questa classe.

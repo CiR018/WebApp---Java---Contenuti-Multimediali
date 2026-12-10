@@ -4,16 +4,15 @@ PRAGMA foreign_keys = ON;
 
 BEGIN;
 
--- Utenti demo: le password sono segnaposto per testare il database,
--- non consentono il login. Per provare l'accesso, sostituiscile con hash
--- generati dalla classe PasswordHasher del progetto.
+-- Utenti demo: passwordHash = SHA-256 (esadecimale) della password.
+-- admin.demo -> admin123 | marco.rossi -> marco123 | giulia.bianchi -> giulia123
 INSERT INTO Utente (nome, cognome, ruolo, username, passwordHash) VALUES
 ('Amministratore', 'Demo', 'AMMINISTRATORE', 'admin.demo',
- 'HASH_DEMO_NON_AUTENTICABILE'),
+ '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'),
 ('Marco', 'Rossi', 'CLIENTE', 'marco.rossi',
- 'HASH_DEMO_NON_AUTENTICABILE'),
+ '729205b953d3ed92521af557c6384d88964c37c38798772f2e107232a6d1ad7b'),
 ('Giulia', 'Bianchi', 'CLIENTE', 'giulia.bianchi',
- 'HASH_DEMO_NON_AUTENTICABILE');
+ '6ae18f5442e4a04220c72227f73079ceb470095a448bbc4030d99eecab059be5');
 
 -- Categorie: alcune sono sottocategorie di altre.
 INSERT INTO Categoria (nome, id_padre) VALUES
