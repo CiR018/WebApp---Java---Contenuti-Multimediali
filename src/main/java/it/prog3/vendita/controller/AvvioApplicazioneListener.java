@@ -18,7 +18,6 @@ public class AvvioApplicazioneListener implements ServletContextListener {
     /**
      * Crea la connessione al database, il DAO degli utenti e AuthService,
      * poi salva AuthService nel ServletContext con il nome "authService".
-     *
      * @param evento evento di avvio che dà accesso al ServletContext
      */
     @Override

@@ -30,7 +30,7 @@ public class ConnessioneDB {
     ConnessioneDB() {
         String percorso = System.getProperty("vendita.db.path",
                             Path.of(System.getProperty("user.dir"), "DB", "vendita.db").toString());
-        url = "jdbc:sqlite:" + percorso;
+        URL = "jdbc:sqlite:" + percorso;
     }
 
     /**

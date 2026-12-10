@@ -18,6 +18,10 @@ public class LoginServlet extends HttpServlet {
 
     /**
      * Mostra la pagina con il form di login.
+     * @param req richiesta HTTP ricevuta dal browser
+     * @param resp risposta HTTP da inviare al browser
+     * @throws ServletException se il forward alla pagina non riesce
+     * @throws IOException se si verifica un errore di input/output
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -27,6 +31,10 @@ public class LoginServlet extends HttpServlet {
     /**
      * Legge username e password, esegue il login e salva l'utente in sessione.
      * Se le credenziali sono errate, rimostra il form con un messaggio.
+     * @param req richiesta HTTP con i parametri username e password
+     * @param resp risposta HTTP da inviare al browser
+     * @throws ServletException se il database non risponde o il forward non riesce
+     * @throws IOException se si verifica un errore di input/output
      */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

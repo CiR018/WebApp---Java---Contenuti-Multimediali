@@ -16,7 +16,6 @@ public final class PasswordHasher {
 
     /**
      * Calcola l'hash SHA-256 di una password.
-     *
      * @param password password in chiaro
      * @return hash in formato esadecimale (64 caratteri)
      * @throws IllegalArgumentException se la password è null o vuota
@@ -39,7 +38,6 @@ public final class PasswordHasher {
 
     /**
      * Verifica se una password corrisponde all'hash salvato.
-     *
      * @param password    password inserita dall'utente
      * @param hashSalvato hash letto dal database
      * @return true se corrispondono

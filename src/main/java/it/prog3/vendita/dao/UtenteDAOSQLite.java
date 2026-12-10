@@ -21,7 +21,6 @@ public class UtenteDAOSQLite implements UtenteDAO {
 
     /**
      * Crea il DAO usando la connessione al database passata come parametro.
-     *
      * @param connessione oggetto che fornisce le connessioni al database
      * @throws IllegalArgumentException se la connessione è null
      */
@@ -34,7 +33,6 @@ public class UtenteDAOSQLite implements UtenteDAO {
 
     /**
      * Cerca un account nel database tramite il suo ID.
-     *
      * @param id identificativo dell'account, deve essere maggiore di zero
      * @return l'account trovato, oppure null se non esiste
      * @throws IllegalArgumentException se l'ID non è positivo
@@ -68,7 +66,6 @@ public class UtenteDAOSQLite implements UtenteDAO {
     /**
      * Cerca un account nel database tramite lo username.
      * Viene usato durante il login e per controllare se uno username è già occupato.
-     *
      * @param username username da cercare
      * @return l'account trovato, oppure null se non esiste
      * @throws IllegalArgumentException se lo username è null o vuoto
@@ -102,7 +99,6 @@ public class UtenteDAOSQLite implements UtenteDAO {
     /**
      * Inserisce un nuovo account nel database e assegna all'oggetto
      * l'ID generato da SQLite.
-     *
      * @param utente account da salvare, non deve avere già un ID
      * @throws IllegalArgumentException se l'utente è null o ha già un ID
      * @throws SQLException se l'inserimento fallisce, per esempio se lo username esiste già
@@ -152,7 +148,6 @@ public class UtenteDAOSQLite implements UtenteDAO {
      * Al momento non è usato da nessun caso d'uso: è stato predisposto
      * per una possibile funzione futura di modifica del profilo, con cui
      * l'utente potrà cambiare nome, cognome, username o password.
-     *
      * @param utente account con i dati aggiornati, deve avere un ID valido
      * @throws IllegalArgumentException se l'utente è null o non ha un ID valido
      * @throws SQLException se l'aggiornamento fallisce o non modifica esattamente un account
@@ -192,7 +187,6 @@ public class UtenteDAOSQLite implements UtenteDAO {
     /**
      * Converte la riga corrente del ResultSet in un oggetto Utente.
      * Serve a non ripetere lo stesso codice in tutti i metodi di ricerca.
-     *
      * @param risultato risultato della query, posizionato sulla riga da leggere
      * @return l'utente costruito con i dati della riga
      * @throws SQLException se una colonna non può essere letta

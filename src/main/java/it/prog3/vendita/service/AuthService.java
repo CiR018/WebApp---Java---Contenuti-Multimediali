@@ -19,7 +19,6 @@ public class AuthService {
 
     /**
      * Crea il service usando il DAO degli utenti passato come parametro.
-     *
      * @param utenteDAO DAO usato per leggere e salvare gli account
      * @throws IllegalArgumentException se il DAO è null
      */
@@ -35,7 +34,6 @@ public class AuthService {
      * Esegue il login controllando username e password.
      * Il messaggio di errore è lo stesso sia se lo username non esiste
      * sia se la password è sbagliata.
-     *
      * @param username username inserito dall'utente
      * @param password password in chiaro inserita dall'utente
      * @return l'utente autenticato
@@ -58,7 +56,6 @@ public class AuthService {
     /**
      * Registra un nuovo account con ruolo CLIENTE.
      * La password viene salvata solo come hash, mai in chiaro.
-     *
      * @param nome     nome dell'utente
      * @param cognome  cognome dell'utente
      * @param username username scelto, deve essere unico
