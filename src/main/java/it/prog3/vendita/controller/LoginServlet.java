@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
-    private static final string PAGINA_LOGIN = "/WEB-INF/jsp/login.jsp";
+    private static final String PAGINA_LOGIN = "/WEB-INF/jsp/login.jsp";
 
     /**
      * Mostra la pagina con il form di login.
@@ -25,7 +25,6 @@ public class LoginServlet extends HttpServlet {
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // TODO: forward a /WEB-INF/jsp/login.jsp
         req.getRequestDispatcher(PAGINA_LOGIN).forward(req, resp);
     }
     /**
@@ -38,10 +37,10 @@ public class LoginServlet extends HttpServlet {
      */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // TODO 1: leggi "username" e "password" dai parametri
-        req.getParameter("username");
-        req.getParameter("passoword");
-        // TODO 2: prendi authService dal ServletContext
+        
+        String username = req.getParameter("username");
+        String password = req.getParameter("password");
+        
         AuthService authService = (AuthService) getServletContext().getAttribute("authService");
         try {
             Utente utente = authService.login(username, password);
